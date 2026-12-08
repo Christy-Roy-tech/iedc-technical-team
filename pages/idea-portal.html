@@ -53,6 +53,15 @@
 
       <section class="portal-layout">
         <aside class="portal-info">
+          <div class="info-card" id="problem-shelf-card">
+            <h3>Problem Shelf</h3>
+            <p class="small text-muted mb-2">
+              Explore open problem statements posted by the IEDC team:
+            </p>
+            <div id="problemShelfList">
+              <div class="small text-muted">Loading problems...</div>
+            </div>
+          </div>
           <div class="info-card" id="track-idea-card">
             <h3>Track Your Idea</h3>
             <p>
@@ -149,14 +158,22 @@
                 <label for="m1_branch">Branch</label>
                 <select id="m1_branch" required>
                   <option disabled selected value="">-- Choose --</option>
-                  <option value="ECE">Electronics (ECE)</option>
-                  <option value="EEE">Electrical & Electronics (EEE)</option>
-                  <option value="CSE">Computer Science (CSE)</option>
-                  <option value="RB">Robotics & Automation (RB)</option>
-                  <option value="ER">Electronics & Computer (ER)</option>
-                  <option value="EV">Electronics & VLSI (EV)</option>
-                  <option value="CE">Civil Engineering (CE)</option>
-                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="CE">1. Civil Engineering</option>
+                  <option value="CH">2. Chemical Engineering</option>
+                  <option value="CSE">3. Computer Science and Engineering</option>
+                  <option value="ECE">4. Electronics and Communication Engineering</option>
+                  <option value="EEE">5. Electrical and Electronics Engineering</option>
+                  <option value="FT">6. Food Technology</option>
+                  <option value="ME">7. Mechanical Engineering</option>
+                  <option value="RAI">8. Robotics and AI Engineering</option>
+                  <option value="ER">9. Electronics and Computer Science Engineering (ER)</option>
+                  <option value="EV">10. Electronics Engineering (VLSI Design and Technology)</option>
+                  <option value="RB">11. Robotics and Automation Engineering</option>
+                  <option value="CCS">12. Civil and Computer Science Engineering</option>
+                  <option value="SIM">SIM</option>
+                  <option value="BDES">BDES</option>
+                  <option value="SICA">SICA</option>
+                  <option value="SCAS">SCAS</option>
                 </select>
               </div>
               <div class="field">
@@ -184,11 +201,11 @@
                 </select>
               </div>
               <div class="field">
-                <label for="m1_email">Email ID</label>
+                <label for="m1_email">Saintgits Mail ID</label>
                 <input type="email" id="m1_email" required />
               </div>
               <div class="field">
-                <label for="m1_phone">Mobile Number</label>
+                <label for="m1_phone">Mobile Number (WhatsApp)</label>
                 <input type="number" id="m1_phone" required />
               </div>
             </div>
@@ -203,14 +220,22 @@
                 <label for="m2_branch">Branch</label>
                 <select id="m2_branch" required>
                   <option disabled selected value="">-- Choose --</option>
-                  <option value="ECE">Electronics (ECE)</option>
-                  <option value="EEE">Electrical & Electronics (EEE)</option>
-                  <option value="CSE">Computer Science (CSE)</option>
-                  <option value="RB">Robotics & Automation (RB)</option>
-                  <option value="ER">Electronics & Computer (ER)</option>
-                  <option value="EV">Electronics & VLSI (EV)</option>
-                  <option value="CE">Civil Engineering (CE)</option>
-                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="CE">1. Civil Engineering</option>
+                  <option value="CH">2. Chemical Engineering</option>
+                  <option value="CSE">3. Computer Science and Engineering</option>
+                  <option value="ECE">4. Electronics and Communication Engineering</option>
+                  <option value="EEE">5. Electrical and Electronics Engineering</option>
+                  <option value="FT">6. Food Technology</option>
+                  <option value="ME">7. Mechanical Engineering</option>
+                  <option value="RAI">8. Robotics and AI Engineering</option>
+                  <option value="ER">9. Electronics and Computer Science Engineering (ER)</option>
+                  <option value="EV">10. Electronics Engineering (VLSI Design and Technology)</option>
+                  <option value="RB">11. Robotics and Automation Engineering</option>
+                  <option value="CCS">12. Civil and Computer Science Engineering</option>
+                  <option value="SIM">SIM</option>
+                  <option value="BDES">BDES</option>
+                  <option value="SICA">SICA</option>
+                  <option value="SCAS">SCAS</option>
                 </select>
               </div>
               <div class="field">
@@ -238,11 +263,11 @@
                 </select>
               </div>
               <div class="field">
-                <label for="m2_email">Email ID</label>
+                <label for="m2_email">Saintgits Mail ID</label>
                 <input type="email" id="m2_email" required />
               </div>
               <div class="field">
-                <label for="m2_phone">Mobile Number</label>
+                <label for="m2_phone">Mobile Number (WhatsApp)</label>
                 <input type="number" id="m2_phone" required />
               </div>
             </div>
@@ -303,11 +328,11 @@
                   </select>
                 </div>
                 <div class="field">
-                  <label for="m3_email">Email ID</label>
+                  <label for="m3_email">Saintgits Mail ID</label>
                   <input type="email" id="m3_email" />
                 </div>
                 <div class="field">
-                  <label for="m3_phone">Mobile Number</label>
+                  <label for="m3_phone">Mobile Number (WhatsApp)</label>
                   <input type="number" id="m3_phone" />
                 </div>
               </div>
