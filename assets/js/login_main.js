@@ -115,7 +115,7 @@ login[_0x14238e(0x15b)]("click", (_0x41f9aa) => {
           const _0xe239ec = _0x264c;
           _0x359af0 == "iedcsaintgits@gmail.com"
             ? (location["href"] = "./admin/admin.html")
-            : (location["href"] = "./user/user-dashboard.html");
+            : (location["href"] = "../index.html");
         }, 0x7d0);
         const _0x24973d = Swal["mixin"]({
           toast: !![],
