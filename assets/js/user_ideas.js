@@ -7,14 +7,22 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 
 const BRANCH_SHORT_CODES = {
+  CE: "CE",
+  CH: "CH",
+  CSE: "CS",
   ECE: "EC",
   EEE: "EE",
-  CSE: "CS",
-  RB: "RB",
+  FT: "FT",
+  ME: "ME",
+  RAI: "RA",
   ER: "ER",
   EV: "EV",
-  CE: "CE",
-  ME: "ME",
+  RB: "RB",
+  CCS: "CC",
+  SIM: "SIM",
+  BDES: "BDES",
+  SICA: "SICA",
+  SCAS: "SCAS",
 };
 
 function generateTrackingCode() {
@@ -116,6 +124,40 @@ if (toggleMember3Btn && member3Section) {
       : "+ Add 3rd Member (Optional)";
   });
 }
+
+// Load Problem Shelf
+const problemShelfList = document.getElementById("problemShelfList");
+async function loadProblemShelf() {
+  if (!problemShelfList) return;
+  try {
+    const snap = await db
+      .collection("problems")
+      .orderBy("createdAt", "desc")
+      .get();
+    if (snap.empty) {
+      problemShelfList.innerHTML = `<div class="small text-muted">No problem statements posted yet. Feel free to submit your own idea!</div>`;
+      return;
+    }
+    problemShelfList.innerHTML = snap.docs
+      .map((d) => {
+        const p = d.data();
+        return `
+          <div class="p-2 mb-2 rounded border" style="background: rgba(255,255,255,0.04);">
+            <div class="d-flex justify-content-between align-items-center">
+              <strong class="small">${p.title || "Untitled"}</strong>
+              ${p.category ? `<span class="badge bg-secondary">${p.category}</span>` : ""}
+            </div>
+            <p class="small text-muted mb-0 mt-1">${p.description || ""}</p>
+          </div>
+        `;
+      })
+      .join("");
+  } catch (err) {
+    console.error("Error loading problem shelf:", err);
+    problemShelfList.innerHTML = `<div class="small text-muted">Unable to load problem shelf right now.</div>`;
+  }
+}
+loadProblemShelf();
 
 // Public tracking code lookup
 const trackBtn = document.getElementById("trackBtn");

@@ -167,6 +167,34 @@
       </section>
       <!-- End Breadcrumbs -->
 
+      <!-- =========== Problem Shelf Management ============= -->
+      <section id="problem-shelf-admin" class="idea-management pb-3">
+        <div class="section-title">
+          <h2>Problem Shelf</h2>
+          <p>Add problem statements to display on the Idea Portal homepage.</p>
+        </div>
+        <div class="container">
+          <div class="card p-3 mb-4" style="border-radius: 10px;">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <input type="text" id="problemTitle" class="form-control" placeholder="Problem Title" />
+              </div>
+              <div class="col-md-6">
+                <input type="text" id="problemCategory" class="form-control" placeholder="Category / Domain (e.g. Healthcare, Campus)" />
+              </div>
+              <div class="col-12">
+                <textarea id="problemDesc" class="form-control" rows="2" placeholder="Describe the problem statement..."></textarea>
+              </div>
+              <div class="col-12">
+                <button type="button" id="addProblemBtn" class="btn btn-primary btn-sm">Add to Problem Shelf</button>
+                <span id="problemFeedback" class="ms-2 small"></span>
+              </div>
+            </div>
+          </div>
+          <div id="adminProblemList" class="row g-2"></div>
+        </div>
+      </section>
+
       <!-- =========== View Ideas ============= -->
       <section id="idea-management" class="idea-management">
         <div class="section-title">
