@@ -96,6 +96,15 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js";
+function getPostAuthRedirect() {
+  const params = new URLSearchParams(window.location.search);
+  const redirect = params.get("redirect");
+  if (redirect === "idea-portal" || (document.referrer && document.referrer.includes("idea-portal"))) {
+    return "./idea-portal.html";
+  }
+  return "../index.html";
+}
+
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig),
   analytics = getAnalytics(app),
   auth = getAuth(app);
@@ -115,7 +124,7 @@ login[_0x14238e(0x15b)]("click", (_0x41f9aa) => {
           const _0xe239ec = _0x264c;
           _0x359af0 == "iedcsaintgits@gmail.com"
             ? (location["href"] = "./admin/admin.html")
-            : (location["href"] = "../index.html");
+            : (location["href"] = getPostAuthRedirect());
         }, 0x7d0);
         const _0x24973d = Swal["mixin"]({
           toast: !![],
@@ -176,7 +185,7 @@ login[_0x14238e(0x15b)]("click", (_0x41f9aa) => {
               const _0x599909 = _0x264c;
               setTimeout(function () {
                 const _0x5e4efd = _0x264c;
-                location[_0x5e4efd(0x152)] = _0x5e4efd(0x155);
+                location[_0x5e4efd(0x152)] = getPostAuthRedirect();
               }, 0x7d0);
               const _0x3dc461 = Swal[_0x599909(0x137)]({
                 toast: !![],
