@@ -452,11 +452,19 @@ body.modern-idea-portal {
 
 .problem-preview-card,
 .problem-full-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 18, 40, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   padding: 0.9rem 1rem;
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+#problemShelfFullView .info-card {
+  background: rgba(10, 18, 40, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .problem-full-card:hover {
