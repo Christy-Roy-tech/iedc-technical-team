@@ -130,17 +130,22 @@ const problemShelfList = document.getElementById("problemShelfList");
 async function loadProblemShelf() {
   if (!problemShelfList) return;
   try {
-    const snap = await db
-      .collection("problems")
-      .orderBy("createdAt", "desc")
-      .get();
-    if (snap.empty) {
+    const [snap, jsonProblems] = await Promise.all([
+      db.collection("problems").orderBy("createdAt", "desc").get().catch(() => ({ docs: [] })),
+      fetch("../assets/data/problems.json")
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
+    ]);
+
+    const firestoreProblems = snap.docs.map((d) => d.data());
+    const allProblems = [...firestoreProblems, ...jsonProblems];
+
+    if (allProblems.length === 0) {
       problemShelfList.innerHTML = `<div class="small text-muted">No problem statements posted yet. Feel free to submit your own idea!</div>`;
       return;
     }
-    problemShelfList.innerHTML = snap.docs
-      .map((d) => {
-        const p = d.data();
+    problemShelfList.innerHTML = allProblems
+      .map((p) => {
         return `
           <div class="p-2 mb-2 rounded border" style="background: rgba(255,255,255,0.04);">
             <div class="d-flex justify-content-between align-items-center">
@@ -309,7 +314,7 @@ if (submitBtn) {
         icon: "info",
         confirmButtonText: "Go to Login",
       }).then(() => {
-        window.location.href = "./login.html";
+        window.location.href = "./login.html?redirect=idea-portal";
       });
       return;
     }

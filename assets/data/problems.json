@@ -1,0 +1,127 @@
+[
+  {
+    "title": "Hyper-Local Landslide Early Warning System for Western Ghats",
+    "category": "Disaster Management (YIP Kerala)",
+    "description": "Hill tracts like Wayanad and Idukki lack real-time soil saturation and ground-movement monitoring. Build a low-cost solar IoT mesh (tilt sensors, soil moisture, LoRaWAN) to trigger automated SMS/siren alerts for remote settlements before slope failures."
+  },
+  {
+    "title": "AI-Powered Multi-Source Flood Rescue Coordinator",
+    "category": "Disaster Management (Kerala Hackathon)",
+    "description": "During severe monsoons, emergency command centers are overwhelmed by duplicate SOS calls and unstructured WhatsApp/social media reports. Create an NLP aggregation tool that deduplicates distress signals, extracts geo-coordinates, and prioritizes rescue routing on a live GIS map."
+  },
+  {
+    "title": "Post-Flood Well Contamination & Waterborne Disease Mapper",
+    "category": "Public Health & Water (YIP Kerala)",
+    "description": "Floodwaters submerge open wells and septic tanks across rural Kerala, causing rapid outbreaks of leptospirosis and waterborne diseases. Build an offline-first mobile app for ASHA/health workers to log water test data and map contaminated wells."
+  },
+  {
+    "title": "Haritha Karma Sena Smart Waste Collection & Route Optimizer",
+    "category": "Waste Management (YIP Kerala)",
+    "description": "Local Self Governments and Haritha Karma Sena workers struggle with tracking household waste segregation and optimizing collection routes. Develop an IoT bin-monitoring and dynamic route-optimization platform for Micro-Composting Centres (MCCs)."
+  },
+  {
+    "title": "Incentivized Community Waste Exchange ('Green Credits')",
+    "category": "Clean & Green Tech (SIH / YIP)",
+    "description": "Encourage sustained source-level segregation of plastic and e-waste by letting citizens scan QR codes when handing over segregated waste to local sanitation workers, earning redeemable green tokens or local business discounts."
+  },
+  {
+    "title": "Post-Disaster Solid Waste & Debris Volume Estimator",
+    "category": "Disaster & Waste (Kerala Hackathon)",
+    "description": "Extreme floods generate 5–15x normal waste volume (debris, ruined appliances, organic rot). Build a computer-vision tool using drone or satellite imagery to estimate debris volume and help authorities dispatch exact machinery."
+  },
+  {
+    "title": "AI Crop Disease & Pest Detection for Kerala Spices & Paddy",
+    "category": "Smart Farming (YIP Kerala / SIH)",
+    "description": "Smallholder farmers in Kerala face heavy losses from pepper, cardamom, and paddy diseases. Build an offline-capable edge-AI mobile app that identifies leaf diseases from photos and recommends localized organic/chemical treatments in Malayalam."
+  },
+  {
+    "title": "Flood-Resilient Precision Farming for Kuttanad Below-Sea-Level Polders",
+    "category": "Agriculture (YIP Kerala)",
+    "description": "Kuttanad's below-sea-level paddy fields face frequent bund breaches and salinity intrusion. Design an IoT water-level and salinity monitoring system with predictive pump scheduling to protect crops."
+  },
+  {
+    "title": "Blockchain-Based Farm-to-Market Traceability for Kerala Produce",
+    "category": "AgriTech & Supply Chain (SIH)",
+    "description": "Ensure fair pricing and provenance for GI-tagged Kerala produce (Malabar pepper, Pokkali rice, Marayoor jaggery) using a transparent supply-chain tracker from farm cooperatives to consumers."
+  },
+  {
+    "title": "Smart Fishing Vessel Safety & Boundary Alert System",
+    "category": "Fisheries & Ocean Science (YIP Kerala)",
+    "description": "Traditional fishermen along Kerala's coast face sudden squalls and maritime boundary crossings. Build a low-cost LoRa/satellite-assisted beacon that provides offline weather alerts, SOS broadcasting, and boundary warnings."
+  },
+  {
+    "title": "Predictive Crowd & Carrying Capacity Monitor for Fragile Tourist Spots",
+    "category": "Tourism (Kerala Hackathon)",
+    "description": "Destinations like Munnar, Wayanad, and Fort Kochi suffer from seasonal over-tourism. Build a predictive analytics dashboard using footfall and booking data to regulate entry limits and suggest offbeat alternatives."
+  },
+  {
+    "title": "Deposit-Refund Plastic Footprint Tracker for Eco-Tourism Treks",
+    "category": "Tourism & Environment (YIP Kerala)",
+    "description": "Reduce non-biodegradable litter on trekking trails (Chembra Peak, Agasthyarkoodam) with a barcode deposit-refund system where trekkers check in plastic items at the base camp and reclaim their deposit upon returning them."
+  },
+  {
+    "title": "Multilingual AR Heritage & Accessible Navigation Guide",
+    "category": "Culture & Tourism (SIH / YIP)",
+    "description": "Create an offline-capable Augmented Reality mobile guide for Kerala's heritage sites (e.g., Muziris, Fort Kochi) with audio narration in Malayalam, English, and foreign languages, plus accessibility mapping for differently-abled visitors."
+  },
+  {
+    "title": "Elderly Fall Detection & Medication Companion for Nuclear Families",
+    "category": "Assistive Tech & Healthcare (YIP Kerala)",
+    "description": "With many Kerala youth working abroad, elderly parents often live alone. Design a privacy-preserving wearable or ambient sensor system that detects falls, tracks medication adherence, and alerts family/local clinics."
+  },
+  {
+    "title": "AI-Driven Malayalam Public Health & Symptom-Triage Chatbot",
+    "category": "MedTech / HealthTech (SIH)",
+    "description": "Build a conversational AI assistant in Malayalam (voice + text) to provide reliable disease awareness, প্রাথমিক symptom triage, and nearest Primary Health Centre (PHC) directions for rural communities."
+  },
+  {
+    "title": "Real-Time Human-Wildlife Conflict Early Warning System",
+    "category": "Forestry & Public Safety (YIP Kerala)",
+    "description": "Forest-fringe villages in Wayanad, Palakkad, and Idukki face frequent elephant and wild boar intrusions. Deploy camera-trap edge AI or seismic/acoustic sensors to alert villagers and forest officials in real time."
+  },
+  {
+    "title": "Campus Net-Zero Energy & Smart Water Leak Audit System",
+    "category": "Smart Campus (Kerala Hackathon)",
+    "description": "Universities and engineering colleges waste significant electricity and water through unmonitored ACs and leaking hostel pipelines. Build an IoT sub-metering dashboard with ML anomaly detection to flag leaks and waste."
+  },
+  {
+    "title": "Automated Hostel Mess Food Waste & Surplus Redistribution Platform",
+    "category": "Smart Campus & FoodTech (SIH)",
+    "description": "Forecast daily hostel mess demand using student attendance and menu patterns to cut food waste, and integrate an automated alert system to redistribute surplus cooked food to nearby shelters."
+  },
+  {
+    "title": "Campus Emergency SOS & Indoor/Outdoor Location Tracker",
+    "category": "Campus Safety (Kerala Hackathon)",
+    "description": "Enable instant incident reporting on sprawling campuses with a shake-to-activate/geofenced SOS app that transmits live audio/location (via GPS/BLE/Wi-Fi) directly to campus security."
+  },
+  {
+    "title": "Smart Microgrid & Peer-to-Peer Solar Energy Trading for Panchayats",
+    "category": "Renewable Energy (YIP Kerala / SIH)",
+    "description": "Enable prosumers with rooftop solar panels in Kerala's panchayats to monitor generation and trade surplus energy with neighbors through a transparent microgrid billing platform."
+  },
+  {
+    "title": "Digital Marketplace & Quality Grading for Kudumbashree & MSME Artisans",
+    "category": "Traditional Industries & MSME (YIP Kerala)",
+    "description": "Empower Kudumbashree units and traditional coir/handloom artisans with an AI-assisted product cataloging, quality grading, and direct-to-consumer e-commerce platform."
+  },
+  {
+    "title": "Gamified Disaster Preparedness Training for Schools & Colleges",
+    "category": "Education & Disaster Management (SIH)",
+    "description": "Develop an interactive, gamified simulation platform aligned with school curricula to train students on practical responses to floods, landslides, fires, and first aid."
+  },
+  {
+    "title": "Smart Water Quality & Salinity Monitoring for Kerala Backwaters",
+    "category": "Water Management (YIP Kerala)",
+    "description": "Monitor pH, turbidity, dissolved oxygen, and salinity across Vembanad and Ashtamudi lakes using low-cost floating IoT buoys to protect aquatic ecosystems and houseboat tourism."
+  },
+  {
+    "title": "AI-Assisted Sign Language & Speech-to-Text Classroom Companion",
+    "category": "Education & Accessibility (SIH / YIP)",
+    "description": "Bridge communication gaps for hearing-impaired students in classrooms by building a real-time speech-to-text and sign-language avatar/captioning tool supporting English and Malayalam."
+  },
+  {
+    "title": "E-Waste Collection & Authorized Recycler Traceability Portal",
+    "category": "Clean & Green Tech (SIH)",
+    "description": "Map authorized e-waste collection centers across districts, schedule doorstep pickups, and provide traceable disposal certificates to citizens and institutions."
+  }
+]
