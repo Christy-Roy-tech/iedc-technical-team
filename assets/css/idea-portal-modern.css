@@ -3,8 +3,8 @@
   --portal-bg-soft: #0d1630;
   --portal-text: #f1f5f9;
   --portal-muted: #cbd5e1;
-  --portal-surface: rgba(13, 22, 48, 0.72);
-  --portal-border: rgba(255, 255, 255, 0.14);
+  --portal-surface: rgba(15, 23, 42, 0.86);
+  --portal-border: rgba(148, 163, 184, 0.24);
   --portal-accent: #5eead4;
   --portal-accent-2: #67e8f9;
   --portal-danger: #ef4444;
@@ -199,7 +199,9 @@ body.modern-idea-portal {
 .info-card {
   border: 1px solid var(--portal-border);
   background: var(--portal-surface);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   padding: 1.4rem 1.35rem;
 }
