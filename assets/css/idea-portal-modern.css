@@ -123,20 +123,16 @@ body.modern-idea-portal {
   overflow: hidden;
   opacity: 0.58;
   z-index: 0;
-  mask-image: radial-gradient(
-    circle at 50% 45%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.74) 52%,
-    rgba(0, 0, 0, 0.24) 82%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 45%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.74) 52%,
-    rgba(0, 0, 0, 0.24) 82%,
-    transparent 100%
-  );
+  mask-image: radial-gradient(circle at 50% 45%,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.74) 52%,
+      rgba(0, 0, 0, 0.24) 82%,
+      transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.74) 52%,
+      rgba(0, 0, 0, 0.24) 82%,
+      transparent 100%);
   pointer-events: none;
   user-select: none;
   font-family: "Inter", "Poppins", sans-serif;
@@ -175,12 +171,10 @@ body.modern-idea-portal {
   white-space: nowrap;
   display: block;
   text-align: center;
-  background: linear-gradient(
-    90deg,
-    rgba(241, 245, 249, 0.88) 0%,
-    rgba(226, 232, 240, 0.95) 48%,
-    rgba(207, 225, 242, 0.88) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(241, 245, 249, 0.88) 0%,
+      rgba(226, 232, 240, 0.95) 48%,
+      rgba(207, 225, 242, 0.88) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -242,11 +236,9 @@ body.modern-idea-portal {
 .form-shell {
   border: 1px solid var(--portal-border);
   border-radius: 18px;
-  background: linear-gradient(
-    160deg,
-    rgba(13, 22, 48, 0.84) 0%,
-    rgba(11, 17, 35, 0.84) 100%
-  );
+  background: linear-gradient(160deg,
+      rgba(13, 22, 48, 0.84) 0%,
+      rgba(11, 17, 35, 0.84) 100%);
   backdrop-filter: blur(11px);
   padding: 1.85rem;
 }
@@ -394,18 +386,88 @@ body.modern-idea-portal {
   }
 }
 
+.modern-idea-portal #loginPrompt.alert-info {
+  background: rgba(14, 116, 144, 0.28);
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  color: #f8fafc;
+  border-radius: 12px;
+}
+
+.modern-idea-portal #loginPrompt.alert-info p,
+.modern-idea-portal #loginPrompt.alert-info strong {
+  color: #f8fafc;
+}
+
 @media (max-width: 767px) {
+  html,
+  body.modern-idea-portal {
+    overflow-x: hidden;
+  }
+
   .portal-main {
-    width: calc(100% - 1rem);
-    padding-top: 1.1rem;
+    width: 100%;
+    padding: 1.1rem 0.9rem 3rem;
+  }
+
+  .portal-hero {
+    margin-bottom: 1.5rem;
+  }
+
+  .portal-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-copy {
+    font-size: 0.94rem;
+  }
+
+  .info-card {
+    padding: 1rem;
+    border-radius: 14px;
   }
 
   .form-shell {
-    padding: 1rem;
+    padding: 1.1rem 1rem;
+    border-radius: 14px;
+  }
+
+  .form-head h2 {
+    font-size: 1.35rem;
   }
 
   .form-grid.two-col {
     grid-template-columns: 1fr;
+  }
+
+  .modern-form input,
+  .modern-form select,
+  .modern-form textarea,
+  .btn {
+    min-height: 44px;
+  }
+
+  #track-idea-card .d-flex {
+    flex-direction: column;
+  }
+
+  #trackBtn {
+    width: 100%;
+  }
+
+  .problem-shelf-full-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .problem-shelf-full-header .d-flex {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  #problemSearchInput,
+  #backToPortalBtn {
+    width: 100%;
+    min-width: 0 !important;
   }
 
   .layered-text-block {
