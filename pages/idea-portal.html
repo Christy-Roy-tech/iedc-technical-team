@@ -51,6 +51,7 @@
         </div>
       </section>
 
+      <div id="portalMainView" class="portal-view-panel portal-view-visible">
       <section class="portal-layout">
         <aside class="portal-info">
           <div class="info-card" id="problem-shelf-card">
@@ -61,6 +62,14 @@
             <div id="problemShelfList">
               <div class="small text-muted">Loading problems...</div>
             </div>
+            <button
+              type="button"
+              id="viewProblemShelfBtn"
+              class="btn btn-outline-info btn-sm w-100 mt-3"
+              style="border-color: var(--portal-accent); color: var(--portal-accent);"
+            >
+              View Problem Shelf
+            </button>
           </div>
           <div class="info-card" id="track-idea-card">
             <h3>Track Your Idea</h3>
@@ -145,6 +154,15 @@
           </div>
 
           <form class="modern-form" id="ideaFormContainer" novalidate>
+            <div id="selectedProblemBanner" class="selected-problem-banner" style="display: none;">
+              <div>
+                <div class="small text-uppercase" style="color: var(--portal-accent); font-weight: 600;">Tagged Problem Statement</div>
+                <strong id="selectedProblemDisplay"></strong>
+              </div>
+              <button type="button" id="clearSelectedProblemBtn" class="btn btn-sm btn-outline-light">Clear</button>
+            </div>
+            <input type="hidden" id="selectedProblemTitle" value="" />
+            <input type="hidden" id="selectedProblemCategory" value="" />
             <div class="form-grid one-col">
               <div class="field">
                 <label for="groupName">Group Name</label>
@@ -384,6 +402,35 @@
             </div>
           </form>
         </section>
+      </section>
+      </div>
+
+      <section id="problemShelfFullView" class="portal-view-panel portal-view-hidden">
+        <div class="info-card" style="padding: 1.75rem;">
+          <div class="problem-shelf-full-header">
+            <div>
+              <h2 class="mb-1" style="color: #f8fafc;">Problem Shelf</h2>
+              <p class="mb-0 text-muted">
+                Browse curated problem statements from YIP Kerala, Smart India Hackathon, and Kerala Hackathons. Select one to auto-tag your idea submission.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <input
+                type="text"
+                id="problemSearchInput"
+                class="form-control form-control-sm"
+                placeholder="Search problems or domains..."
+                style="min-width: 220px; background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.2);"
+              />
+              <button type="button" id="backToPortalBtn" class="btn btn-outline-light btn-sm">
+                &larr; Back to Idea Portal
+              </button>
+            </div>
+          </div>
+          <div id="problemShelfFullGrid" class="problem-shelf-grid">
+            <div class="small text-muted">Loading problems...</div>
+          </div>
+        </div>
       </section>
     </main>
 

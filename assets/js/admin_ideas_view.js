@@ -147,6 +147,7 @@ querySnapshot.forEach((doc) => {
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
       data-bs-target="#${collapseId}" aria-expanded="false" aria-controls="${collapseId}">
             ${data.ideatitle} &emsp; | &emsp;<span>${groupName}</span>
+            ${data.problemTitle ? `<div class="mt-1"><span class="badge bg-info text-dark">From Problem Shelf: ${data.problemTitle}${data.problemCategory ? ` (${data.problemCategory})` : ""}</span></div>` : ""}
             &emsp;<span class="badge bg-info text-dark ms-2">${groupId}</span>
             &emsp;<span class="badge bg-secondary ms-2">${trackingCode}</span>
             &emsp;<span class="badge ${badgeClass} ms-2" id="badge-${doc.id}">${status}</span>
