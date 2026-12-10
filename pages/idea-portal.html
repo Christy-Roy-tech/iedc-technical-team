@@ -33,6 +33,9 @@
   <body class="idea-portal-page modern-idea-portal">
     <div class="bg-orb orb-one" aria-hidden="true"></div>
     <div class="bg-orb orb-two" aria-hidden="true"></div>
+    <div id="layeredText" class="layered-text-block" aria-hidden="true">
+      <ul class="layered-text-list"></ul>
+    </div>
 
     <main class="portal-main">
       <section class="portal-hero">
@@ -45,14 +48,28 @@
           Turn raw concepts into real ventures. Share your idea with the IEDC
           team and get guidance for validation, execution, and growth.
         </p>
-
-        <div id="layeredText" class="layered-text-block" aria-hidden="true">
-          <ul class="layered-text-list"></ul>
-        </div>
       </section>
 
+      <div id="portalMainView" class="portal-view-panel portal-view-visible">
       <section class="portal-layout">
         <aside class="portal-info">
+          <div class="info-card" id="problem-shelf-card">
+            <h3>Problem Shelf</h3>
+            <p class="small text-muted mb-2">
+              Explore open problem statements posted by the IEDC team:
+            </p>
+            <div id="problemShelfList">
+              <div class="small text-muted">Loading problems...</div>
+            </div>
+            <button
+              type="button"
+              id="viewProblemShelfBtn"
+              class="btn btn-outline-info btn-sm w-100 mt-3"
+              style="border-color: var(--portal-accent); color: var(--portal-accent);"
+            >
+              View Problem Shelf
+            </button>
+          </div>
           <div class="info-card" id="track-idea-card">
             <h3>Track Your Idea</h3>
             <p>
@@ -89,9 +106,17 @@
           </div>
           <div class="info-card">
             <h3>What Happens Next</h3>
-            <p>
-              Your submission is reviewed by the IEDC team, then shortlisted
-              ideas are contacted for mentorship and support.
+            <p class="mb-2">
+              <strong>Stage 1 (Initial Review):</strong> Submitting your idea is
+              Stage 1. The IEDC team reviews whether it is a viable product,
+              project, or socially relevant concept. Only approved Stage 1
+              submissions receive permission to proceed to Stage 2.
+            </p>
+            <p class="mb-0">
+              <strong>Stage 2 (Problem Validation):</strong> Once Stage 1 is
+              cleared, your team will interact with at least 3 people facing the
+              problem to identify the real issue, study existing solutions, and
+              present your proposed solution.
             </p>
           </div>
           <div class="info-card">
@@ -107,8 +132,9 @@
           <div class="form-head">
             <h2>Submit Your Group Idea</h2>
             <p>
-              Create a group of 2 to 3 members. All fields are required for
-              registered members.
+              Create a group of 2 to 3 members. Please
+              <a href="./login.html?redirect=idea-portal" style="text-decoration: underline;">log in or create an account</a>
+              before submitting.
             </p>
           </div>
 
@@ -121,12 +147,21 @@
               <strong>Login Required:</strong> Please log in with your student
               account to submit a group idea and track it automatically.
             </p>
-            <a href="./login.html" class="btn btn-primary btn-sm"
+            <a href="./login.html?redirect=idea-portal" class="btn btn-primary btn-sm"
               >Login / Sign Up</a
             >
           </div>
 
           <form class="modern-form" id="ideaFormContainer" novalidate>
+            <div id="selectedProblemBanner" class="selected-problem-banner" style="display: none;">
+              <div>
+                <div class="small text-uppercase" style="color: var(--portal-accent); font-weight: 600;">Tagged Problem Statement</div>
+                <strong id="selectedProblemDisplay"></strong>
+              </div>
+              <button type="button" id="clearSelectedProblemBtn" class="btn btn-sm btn-outline-light">Clear</button>
+            </div>
+            <input type="hidden" id="selectedProblemTitle" value="" />
+            <input type="hidden" id="selectedProblemCategory" value="" />
             <div class="form-grid one-col">
               <div class="field">
                 <label for="groupName">Group Name</label>
@@ -149,14 +184,22 @@
                 <label for="m1_branch">Branch</label>
                 <select id="m1_branch" required>
                   <option disabled selected value="">-- Choose --</option>
-                  <option value="ECE">Electronics (ECE)</option>
-                  <option value="EEE">Electrical & Electronics (EEE)</option>
-                  <option value="CSE">Computer Science (CSE)</option>
-                  <option value="RB">Robotics & Automation (RB)</option>
-                  <option value="ER">Electronics & Computer (ER)</option>
-                  <option value="EV">Electronics & VLSI (EV)</option>
-                  <option value="CE">Civil Engineering (CE)</option>
-                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="CE">1. Civil Engineering</option>
+                  <option value="CH">2. Chemical Engineering</option>
+                  <option value="CSE">3. Computer Science and Engineering</option>
+                  <option value="ECE">4. Electronics and Communication Engineering</option>
+                  <option value="EEE">5. Electrical and Electronics Engineering</option>
+                  <option value="FT">6. Food Technology</option>
+                  <option value="ME">7. Mechanical Engineering</option>
+                  <option value="RAI">8. Robotics and AI Engineering</option>
+                  <option value="ER">9. Electronics and Computer Science Engineering (ER)</option>
+                  <option value="EV">10. Electronics Engineering (VLSI Design and Technology)</option>
+                  <option value="RB">11. Robotics and Automation Engineering</option>
+                  <option value="CCS">12. Civil Engineering with Computer Application</option>
+                  <option value="SIM">SIM</option>
+                  <option value="BDES">BDES</option>
+                  <option value="SICA">SICA</option>
+                  <option value="SCAS">SCAS</option>
                 </select>
               </div>
               <div class="field">
@@ -167,6 +210,7 @@
                   <option value="2">2nd Year</option>
                   <option value="3">3rd Year</option>
                   <option value="4">4th Year</option>
+                  <option value="5">5th Year</option>
                 </select>
               </div>
               <div class="field">
@@ -181,14 +225,16 @@
                   <option value="S6">S6</option>
                   <option value="S7">S7</option>
                   <option value="S8">S8</option>
+                  <option value="S9">S9</option>
+                  <option value="S10">S10</option>
                 </select>
               </div>
               <div class="field">
-                <label for="m1_email">Email ID</label>
+                <label for="m1_email">Saintgits Mail ID</label>
                 <input type="email" id="m1_email" required />
               </div>
               <div class="field">
-                <label for="m1_phone">Mobile Number</label>
+                <label for="m1_phone">Mobile Number (WhatsApp)</label>
                 <input type="number" id="m1_phone" required />
               </div>
             </div>
@@ -203,14 +249,22 @@
                 <label for="m2_branch">Branch</label>
                 <select id="m2_branch" required>
                   <option disabled selected value="">-- Choose --</option>
-                  <option value="ECE">Electronics (ECE)</option>
-                  <option value="EEE">Electrical & Electronics (EEE)</option>
-                  <option value="CSE">Computer Science (CSE)</option>
-                  <option value="RB">Robotics & Automation (RB)</option>
-                  <option value="ER">Electronics & Computer (ER)</option>
-                  <option value="EV">Electronics & VLSI (EV)</option>
-                  <option value="CE">Civil Engineering (CE)</option>
-                  <option value="ME">Mechanical Engineering (ME)</option>
+                  <option value="CE">1. Civil Engineering</option>
+                  <option value="CH">2. Chemical Engineering</option>
+                  <option value="CSE">3. Computer Science and Engineering</option>
+                  <option value="ECE">4. Electronics and Communication Engineering</option>
+                  <option value="EEE">5. Electrical and Electronics Engineering</option>
+                  <option value="FT">6. Food Technology</option>
+                  <option value="ME">7. Mechanical Engineering</option>
+                  <option value="RAI">8. Robotics and AI Engineering</option>
+                  <option value="ER">9. Electronics and Computer Science Engineering (ER)</option>
+                  <option value="EV">10. Electronics Engineering (VLSI Design and Technology)</option>
+                  <option value="RB">11. Robotics and Automation Engineering</option>
+                  <option value="CCS">12. Civil Engineering with Computer Application</option>
+                  <option value="SIM">SIM</option>
+                  <option value="BDES">BDES</option>
+                  <option value="SICA">SICA</option>
+                  <option value="SCAS">SCAS</option>
                 </select>
               </div>
               <div class="field">
@@ -221,6 +275,7 @@
                   <option value="2">2nd Year</option>
                   <option value="3">3rd Year</option>
                   <option value="4">4th Year</option>
+                  <option value="5">5th Year</option>
                 </select>
               </div>
               <div class="field">
@@ -235,14 +290,16 @@
                   <option value="S6">S6</option>
                   <option value="S7">S7</option>
                   <option value="S8">S8</option>
+                  <option value="S9">S9</option>
+                  <option value="S10">S10</option>
                 </select>
               </div>
               <div class="field">
-                <label for="m2_email">Email ID</label>
+                <label for="m2_email">Saintgits Mail ID</label>
                 <input type="email" id="m2_email" required />
               </div>
               <div class="field">
-                <label for="m2_phone">Mobile Number</label>
+                <label for="m2_phone">Mobile Number (WhatsApp)</label>
                 <input type="number" id="m2_phone" required />
               </div>
             </div>
@@ -276,6 +333,7 @@
                     <option value="EV">Electronics & VLSI (EV)</option>
                     <option value="CE">Civil Engineering (CE)</option>
                     <option value="ME">Mechanical Engineering (ME)</option>
+                    <option value="CCS">Civil Engineering with Computer Application (CCS)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -286,6 +344,7 @@
                     <option value="2">2nd Year</option>
                     <option value="3">3rd Year</option>
                     <option value="4">4th Year</option>
+                    <option value="5">5th Year</option>
                   </select>
                 </div>
                 <div class="field">
@@ -300,14 +359,16 @@
                     <option value="S6">S6</option>
                     <option value="S7">S7</option>
                     <option value="S8">S8</option>
+                    <option value="S9">S9</option>
+                    <option value="S10">S10</option>
                   </select>
                 </div>
                 <div class="field">
-                  <label for="m3_email">Email ID</label>
+                  <label for="m3_email">Saintgits Mail ID</label>
                   <input type="email" id="m3_email" />
                 </div>
                 <div class="field">
-                  <label for="m3_phone">Mobile Number</label>
+                  <label for="m3_phone">Mobile Number (WhatsApp)</label>
                   <input type="number" id="m3_phone" />
                 </div>
               </div>
@@ -334,13 +395,42 @@
 
             <input type="hidden" id="dateandtime" />
 
-            <div class="submit-wrap">
+            <div class="submit-wrap mt-4">
               <button type="submit" id="submit" class="submit-btn">
                 Submit Group Idea
               </button>
             </div>
           </form>
         </section>
+      </section>
+      </div>
+
+      <section id="problemShelfFullView" class="portal-view-panel portal-view-hidden">
+        <div class="info-card" style="padding: 1.75rem;">
+          <div class="problem-shelf-full-header">
+            <div>
+              <h2 class="mb-1" style="color: #f8fafc;">Problem Shelf</h2>
+              <p class="mb-0 text-muted">
+                Browse curated problem statements from YIP Kerala, Smart India Hackathon, and Kerala Hackathons. Select one to auto-tag your idea submission.
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <input
+                type="text"
+                id="problemSearchInput"
+                class="form-control form-control-sm"
+                placeholder="Search problems or domains..."
+                style="min-width: 220px; background: rgba(255,255,255,0.08); color: #f8fafc; border-color: rgba(255,255,255,0.2);"
+              />
+              <button type="button" id="backToPortalBtn" class="btn btn-outline-light btn-sm">
+                &larr; Back to Idea Portal
+              </button>
+            </div>
+          </div>
+          <div id="problemShelfFullGrid" class="problem-shelf-grid">
+            <div class="small text-muted">Loading problems...</div>
+          </div>
+        </div>
       </section>
     </main>
 

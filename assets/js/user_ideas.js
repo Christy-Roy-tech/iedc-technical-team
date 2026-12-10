@@ -7,14 +7,22 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 
 const BRANCH_SHORT_CODES = {
+  CE: "CE",
+  CH: "CH",
+  CSE: "CS",
   ECE: "EC",
   EEE: "EE",
-  CSE: "CS",
-  RB: "RB",
+  FT: "FT",
+  ME: "ME",
+  RAI: "RA",
   ER: "ER",
   EV: "EV",
-  CE: "CE",
-  ME: "ME",
+  RB: "RB",
+  CCS: "CC",
+  SIM: "SIM",
+  BDES: "BDES",
+  SICA: "SICA",
+  SCAS: "SCAS",
 };
 
 function generateTrackingCode() {
@@ -116,6 +124,161 @@ if (toggleMember3Btn && member3Section) {
       : "+ Add 3rd Member (Optional)";
   });
 }
+
+// Load Problem Shelf (Preview + Full View)
+const problemShelfList = document.getElementById("problemShelfList");
+const problemShelfFullGrid = document.getElementById("problemShelfFullGrid");
+const portalMainView = document.getElementById("portalMainView");
+const problemShelfFullView = document.getElementById("problemShelfFullView");
+const viewProblemShelfBtn = document.getElementById("viewProblemShelfBtn");
+const backToPortalBtn = document.getElementById("backToPortalBtn");
+const problemSearchInput = document.getElementById("problemSearchInput");
+const selectedProblemBanner = document.getElementById("selectedProblemBanner");
+const selectedProblemDisplay = document.getElementById("selectedProblemDisplay");
+const selectedProblemTitleInput = document.getElementById("selectedProblemTitle");
+const selectedProblemCategoryInput = document.getElementById("selectedProblemCategory");
+const clearSelectedProblemBtn = document.getElementById("clearSelectedProblemBtn");
+
+let cachedProblems = [];
+
+function showProblemShelfView() {
+  if (!portalMainView || !problemShelfFullView) return;
+  portalMainView.classList.remove("portal-view-visible");
+  portalMainView.classList.add("portal-view-hidden");
+  problemShelfFullView.classList.remove("portal-view-hidden");
+  problemShelfFullView.classList.add("portal-view-visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showMainPortalView(scrollToForm = false) {
+  if (!portalMainView || !problemShelfFullView) return;
+  problemShelfFullView.classList.remove("portal-view-visible");
+  problemShelfFullView.classList.add("portal-view-hidden");
+  portalMainView.classList.remove("portal-view-hidden");
+  portalMainView.classList.add("portal-view-visible");
+  if (scrollToForm) {
+    const formEl = document.getElementById("book-slot");
+    if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function selectProblemForSubmission(problem) {
+  if (selectedProblemTitleInput) selectedProblemTitleInput.value = problem.title || "";
+  if (selectedProblemCategoryInput) selectedProblemCategoryInput.value = problem.category || "";
+  if (selectedProblemDisplay) {
+    selectedProblemDisplay.textContent = problem.category
+      ? `${problem.title} (${problem.category})`
+      : problem.title;
+  }
+  if (selectedProblemBanner) selectedProblemBanner.style.display = "flex";
+  showMainPortalView(true);
+}
+
+if (clearSelectedProblemBtn) {
+  clearSelectedProblemBtn.addEventListener("click", () => {
+    if (selectedProblemTitleInput) selectedProblemTitleInput.value = "";
+    if (selectedProblemCategoryInput) selectedProblemCategoryInput.value = "";
+    if (selectedProblemBanner) selectedProblemBanner.style.display = "none";
+  });
+}
+
+if (viewProblemShelfBtn) {
+  viewProblemShelfBtn.addEventListener("click", showProblemShelfView);
+}
+if (backToPortalBtn) {
+  backToPortalBtn.addEventListener("click", () => showMainPortalView(false));
+}
+
+function renderFullProblemGrid(problems) {
+  if (!problemShelfFullGrid) return;
+  if (!problems.length) {
+    problemShelfFullGrid.innerHTML = `<div class="small text-muted">No matching problem statements found.</div>`;
+    return;
+  }
+  problemShelfFullGrid.innerHTML = problems
+    .map((p, idx) => `
+      <div class="problem-full-card d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <strong style="color: #f8fafc; font-size: 1rem;">${p.title || "Untitled"}</strong>
+            ${p.category ? `<span class="badge bg-secondary flex-shrink-0">${p.category}</span>` : ""}
+          </div>
+          <p class="small text-muted mb-3">${p.description || ""}</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-info select-problem-btn w-100" data-idx="${idx}" style="background: var(--portal-accent); border: none; color: #060b18; font-weight: 600;">
+          Select &amp; Submit Idea
+        </button>
+      </div>
+    `)
+    .join("");
+
+  problemShelfFullGrid.querySelectorAll(".select-problem-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = problems[Number(btn.getAttribute("data-idx"))];
+      if (p) selectProblemForSubmission(p);
+    });
+  });
+}
+
+if (problemSearchInput) {
+  problemSearchInput.addEventListener("input", () => {
+    const q = problemSearchInput.value.trim().toLowerCase();
+    const filtered = !q
+      ? cachedProblems
+      : cachedProblems.filter(
+          (p) =>
+            (p.title || "").toLowerCase().includes(q) ||
+            (p.category || "").toLowerCase().includes(q) ||
+            (p.description || "").toLowerCase().includes(q)
+        );
+    renderFullProblemGrid(filtered);
+  });
+}
+
+async function loadProblemShelf() {
+  if (!problemShelfList) return;
+  try {
+    const [snap, jsonProblems] = await Promise.all([
+      db.collection("problems").orderBy("createdAt", "desc").get().catch(() => ({ docs: [] })),
+      fetch("../assets/data/problems.json")
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
+    ]);
+
+    const firestoreProblems = snap.docs.map((d) => d.data());
+    cachedProblems = [...firestoreProblems, ...jsonProblems];
+
+    if (cachedProblems.length === 0) {
+      problemShelfList.innerHTML = `<div class="small text-muted">No problem statements posted yet. Feel free to submit your own idea!</div>`;
+      if (problemShelfFullGrid) {
+        problemShelfFullGrid.innerHTML = `<div class="small text-muted">No problem statements posted yet.</div>`;
+      }
+      return;
+    }
+
+    // Show 2 problems as preview in the sidebar card
+    const previewProblems = cachedProblems.slice(0, 2);
+    problemShelfList.innerHTML = previewProblems
+      .map((p) => {
+        return `
+          <div class="problem-preview-card mb-2">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+              <strong class="small" style="color: #f8fafc;">${p.title || "Untitled"}</strong>
+              ${p.category ? `<span class="badge bg-secondary">${p.category}</span>` : ""}
+            </div>
+            <p class="small text-muted mb-0 mt-1">${p.description || ""}</p>
+          </div>
+        `;
+      })
+      .join("");
+
+    renderFullProblemGrid(cachedProblems);
+  } catch (err) {
+    console.error("Error loading problem shelf:", err);
+    problemShelfList.innerHTML = `<div class="small text-muted">Unable to load problem shelf right now.</div>`;
+  }
+}
+loadProblemShelf();
 
 // Public tracking code lookup
 const trackBtn = document.getElementById("trackBtn");
@@ -267,7 +430,7 @@ if (submitBtn) {
         icon: "info",
         confirmButtonText: "Go to Login",
       }).then(() => {
-        window.location.href = "./login.html";
+        window.location.href = "./login.html?redirect=idea-portal";
       });
       return;
     }
@@ -318,6 +481,8 @@ if (submitBtn) {
         ideatitle,
         description,
         insights,
+        problemTitle: selectedProblemTitleInput ? selectedProblemTitleInput.value : "",
+        problemCategory: selectedProblemCategoryInput ? selectedProblemCategoryInput.value : "",
         timestamp,
         trackingCode,
         status: "Pending",

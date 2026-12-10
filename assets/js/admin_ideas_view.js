@@ -6,11 +6,105 @@ import {
   query,
   orderBy,
   getDocs,
+  addDoc,
+  deleteDoc,
   doc as firestoreDoc,
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js";
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+// Problem Shelf Management
+const adminProblemList = document.getElementById("adminProblemList");
+const addProblemBtn = document.getElementById("addProblemBtn");
+
+async function loadAdminProblems() {
+  if (!adminProblemList) return;
+  try {
+    const q = query(collection(db, "problems"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    if (snap.empty) {
+      adminProblemList.innerHTML = `<div class="col-12 text-muted small">No problems added to the shelf yet.</div>`;
+      return;
+    }
+    adminProblemList.innerHTML = snap.docs
+      .map((d) => {
+        const p = d.data();
+        return `
+          <div class="col-md-6">
+            <div class="card p-3 h-100" style="border-radius: 8px;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <strong>${p.title || "Untitled"}</strong>
+                  ${p.category ? `<span class="badge bg-secondary ms-1">${p.category}</span>` : ""}
+                </div>
+                <button type="button" class="btn btn-outline-danger btn-sm delete-problem-btn" data-id="${d.id}">Delete</button>
+              </div>
+              <p class="small mb-0 mt-2">${p.description || ""}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    document.querySelectorAll(".delete-problem-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-id");
+        btn.disabled = true;
+        try {
+          await deleteDoc(firestoreDoc(db, "problems", id));
+          await loadAdminProblems();
+        } catch (err) {
+          console.error("Failed to delete problem:", err);
+          btn.disabled = false;
+        }
+      });
+    });
+  } catch (err) {
+    console.error("Error loading problems:", err);
+  }
+}
+
+if (addProblemBtn) {
+  addProblemBtn.addEventListener("click", async () => {
+    const title = document.getElementById("problemTitle").value.trim();
+    const category = document.getElementById("problemCategory").value.trim();
+    const description = document.getElementById("problemDesc").value.trim();
+    const feedback = document.getElementById("problemFeedback");
+
+    if (!title || !description) {
+      feedback.textContent = "Please enter both title and description.";
+      feedback.className = "ms-2 small text-danger";
+      return;
+    }
+
+    addProblemBtn.disabled = true;
+    feedback.textContent = "Adding...";
+    try {
+      await addDoc(collection(db, "problems"), {
+        title,
+        category,
+        description,
+        createdAt: new Date().toISOString(),
+      });
+      document.getElementById("problemTitle").value = "";
+      document.getElementById("problemCategory").value = "";
+      document.getElementById("problemDesc").value = "";
+      feedback.textContent = "Added!";
+      feedback.className = "ms-2 small text-success";
+      await loadAdminProblems();
+    } catch (err) {
+      console.error("Error adding problem:", err);
+      feedback.textContent = "Error: " + err.message;
+      feedback.className = "ms-2 small text-danger";
+    } finally {
+      addProblemBtn.disabled = false;
+    }
+  });
+}
+
+loadAdminProblems();
+
 const ideasQuery = query(collection(db, "ideas"), orderBy("timestamp", "desc"));
 const querySnapshot = await getDocs(ideasQuery);
 let collapse = 'collapse';
@@ -53,6 +147,7 @@ querySnapshot.forEach((doc) => {
       <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
       data-bs-target="#${collapseId}" aria-expanded="false" aria-controls="${collapseId}">
             ${data.ideatitle} &emsp; | &emsp;<span>${groupName}</span>
+            ${data.problemTitle ? `<div class="mt-1"><span class="badge bg-info text-dark">From Problem Shelf: ${data.problemTitle}${data.problemCategory ? ` (${data.problemCategory})` : ""}</span></div>` : ""}
             &emsp;<span class="badge bg-info text-dark ms-2">${groupId}</span>
             &emsp;<span class="badge bg-secondary ms-2">${trackingCode}</span>
             &emsp;<span class="badge ${badgeClass} ms-2" id="badge-${doc.id}">${status}</span>
