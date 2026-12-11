@@ -9,4 +9,4 @@ export const CLOUDINARY_UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";
 export const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
 export const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
 export const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
-export const ADMIN_NOTIFICATION_EMAIL = "iedcsaintgits@gmail.com";
+export const ADMIN_NOTIFICATION_EMAIL = "iedc@saintgits.org";

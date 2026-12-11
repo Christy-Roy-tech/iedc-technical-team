@@ -6,9 +6,9 @@ export const CLOUDINARY_UPLOAD_PRESET = "iedc_uploads";
 export const IMGBB_API_KEY = "371192ecce95dd54ec3de29ae55e7146";
 
 // EmailJS configuration for automated Idea Portal & Admin notifications
-// Sign up free at https://www.emailjs.com -> connect iedcsaintgits@gmail.com
+// Sign up free at https://www.emailjs.com -> connect iedc@saintgits.org
 // Create a template using {{to_email}}, {{to_name}}, {{subject}}, {{message}}
 export const EMAILJS_SERVICE_ID = "";
 export const EMAILJS_TEMPLATE_ID = "";
 export const EMAILJS_PUBLIC_KEY = "";
-export const ADMIN_NOTIFICATION_EMAIL = "iedcsaintgits@gmail.com";
+export const ADMIN_NOTIFICATION_EMAIL = "iedc@saintgits.org";
