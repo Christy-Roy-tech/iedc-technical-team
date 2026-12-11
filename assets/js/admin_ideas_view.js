@@ -1,4 +1,5 @@
 import { firebaseConfig } from "./firebase.js";
+import { sendIdeaStatusUpdateEmail } from "./email_notifier.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
 import {
   getFirestore,
@@ -117,7 +118,8 @@ querySnapshot.forEach((doc) => {
   const groupName = data.groupName || `${data.firstname || ""} ${data.lname || ""}`.trim();
   const adminMessage = data.adminMessage || "";
   let badgeClass = "bg-warning text-dark";
-  if (status === "Approved") badgeClass = "bg-success";
+  if (status === "Approved" || status === "Stage 2 Approved") badgeClass = "bg-success";
+  else if (status === "Stage 1 Approved" || status === "Stage 2 Validation") badgeClass = "bg-info text-dark";
   else if (status === "Disapproved") badgeClass = "bg-danger";
 
   const membersHtml = Array.isArray(data.members) && data.members.length
@@ -180,6 +182,9 @@ querySnapshot.forEach((doc) => {
                 <label class="form-label fw-bold">Review Status</label>
                 <select class="form-select mb-2" id="status-${doc.id}">
                   <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                  <option value="Stage 1 Approved" ${status === "Stage 1 Approved" ? "selected" : ""}>Stage 1 Approved</option>
+                  <option value="Stage 2 Validation" ${status === "Stage 2 Validation" ? "selected" : ""}>Stage 2 Validation</option>
+                  <option value="Stage 2 Approved" ${status === "Stage 2 Approved" ? "selected" : ""}>Stage 2 Approved</option>
                   <option value="Approved" ${status === "Approved" ? "selected" : ""}>Approved</option>
                   <option value="Disapproved" ${status === "Disapproved" ? "selected" : ""}>Disapproved</option>
                 </select>
@@ -213,11 +218,29 @@ querySnapshot.forEach((doc) => {
         });
         badgeEl.textContent = newStatus;
         badgeEl.className = "badge ms-2 " + (
-          newStatus === "Approved" ? "bg-success" :
+          newStatus === "Approved" || newStatus === "Stage 2 Approved" ? "bg-success" :
+          newStatus === "Stage 1 Approved" || newStatus === "Stage 2 Validation" ? "bg-info text-dark" :
           newStatus === "Disapproved" ? "bg-danger" :
           "bg-warning text-dark"
         );
-        feedbackEl.textContent = "Saved!";
+        const recipientEmail =
+          data.submittedByEmail ||
+          data.email ||
+          (Array.isArray(data.members) && data.members[0] && data.members[0].email) ||
+          "";
+        const emailResult = await sendIdeaStatusUpdateEmail({
+          toEmail: recipientEmail,
+          toName: data.firstname || (Array.isArray(data.members) && data.members[0] && data.members[0].name) || groupName,
+          groupName,
+          groupId,
+          trackingCode,
+          ideatitle: data.ideatitle,
+          status: newStatus,
+          adminMessage: newMsg,
+        });
+        feedbackEl.textContent = emailResult.sent
+          ? "Saved & Email Sent!"
+          : "Saved! (Configure EmailJS in config.js to send emails)";
         feedbackEl.className = "ms-2 small text-success";
       } catch (err) {
         console.error("Failed to update idea:", err);
