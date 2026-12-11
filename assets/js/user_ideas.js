@@ -1,4 +1,5 @@
 import { firebaseConfig } from "./firebase.js";
+import { sendIdeaSubmissionEmails } from "./email_notifier.js";
 
 if (!firebase.apps.length) {
   firebase.initializeApp(firebaseConfig);
@@ -487,6 +488,18 @@ if (submitBtn) {
         trackingCode,
         status: "Pending",
         adminMessage: "",
+      });
+
+      await sendIdeaSubmissionEmails({
+        groupName,
+        groupId,
+        trackingCode,
+        ideatitle,
+        description,
+        problemTitle: selectedProblemTitleInput ? selectedProblemTitleInput.value : "",
+        submitterEmail: currentUser.email || m1.email,
+        submitterName: m1.name,
+        members,
       });
 
       Swal.fire({
